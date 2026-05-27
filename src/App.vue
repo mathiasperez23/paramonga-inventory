@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import ProductoItem from '@/components/ProductoItem.vue'
 
 const productos = ref([
@@ -12,8 +12,9 @@ const productos = ref([
     imagen: 'https://via.placeholder.com/100'
   },
 ])
-const carrito = ref([])
+let carrito = ref([])
 const textoBusqueda = ref('')
+const productosAgregados = ref(0)
 
 
 // Al no ser computed, se ejecuta cada vez que se renderiza el componente, incluso si no cambia el texto de búsqueda
@@ -29,6 +30,8 @@ const productosFiltrados = computed(() => productos.value.filter(p =>
   p.nombre.toLowerCase().includes(textoBusqueda.value.toLowerCase())
 ))
 
+const totalPrecioCarrito = computed(() => carrito.value.reduce((total, item) => total + item.precio, 0))
+
 // console.log("Productos en total", productos.value)
 // const veinte = productos.value.filter(p => p.stock === 20)
 // console.log("Productos con stock de 20: ", veinte)
@@ -36,6 +39,21 @@ const productosFiltrados = computed(() => productos.value.filter(p =>
 function manejarAgregarAlCarrito(producto) {
   carrito.value.push(producto)
 }
+
+
+watch(textoBusqueda, (nuevoValor, anteriorValor) => {
+  // console.log('WATCH: El texto de búsqueda ha cambiado a: ' + textoBusqueda.value)
+
+  console.log("WATCH: Texto de busqueda se cambio de '" + anteriorValor + "' a '" + nuevoValor + "'")
+})
+
+// watch(carrito.value, (nuevoValor, viejoValor) => {
+//   console.log('WATCH: El carrito ha cambiado')
+//   localStorage.setItem('carrito', JSON.stringify({
+//     anterior: viejoValor,
+//     nuevo: nuevoValor
+//   }))
+// }, { deep: true })
 </script>
 
 <template>
@@ -44,7 +62,7 @@ function manejarAgregarAlCarrito(producto) {
 
 
     <!-- Demostrar propiedad computed con textoBusqueda -->
-    <!-- <h2>Buscar Producto: </h2>
+    <h2>Buscar Producto: </h2>
     <input type="text" v-model="textoBusqueda" placeholder="Escribe el nombre del producto..." />
 
     <h2>Productos Filtrados: </h2>
@@ -52,17 +70,16 @@ function manejarAgregarAlCarrito(producto) {
       <li v-for="p in productosFiltrados" :key="p.id">
         {{ p.nombre }} - S/ {{ p.precio.toFixed(2) }}
       </li>
-    </ul> -->
+    </ul>
 
 
 
-
-    <!-- <h2>Carrito de Compras</h2>
+    <h2>Carrito de Compras: {{ totalPrecioCarrito }}</h2> 
     <ul>
       <li v-for="(item, index) in carrito" :key="item.id">
         {{ index + ') ' }} {{ item.nombre }} - S/ {{ item.precio.toFixed(2) }}
       </li>
-    </ul> -->
+    </ul>
   </div>
 </template>
 
