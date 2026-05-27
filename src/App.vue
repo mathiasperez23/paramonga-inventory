@@ -5,11 +5,13 @@ import ProductoItem from '@/components/ProductoItem.vue'
 const productos = ref([
   {
     id: 1, nombre: 'Aceite de Palma 1L', precio: 12.5, stock: 20,
-    imagen: 'https://via.placeholder.com/100'
+    imagen: 'https://via.placeholder.com/100',
+    mediosPago: ['TC', 'TB']
   },
   {
     id: 2, nombre: 'Azúcar Rubia 1kg', precio: 4.8, stock: 0,
-    imagen: 'https://via.placeholder.com/100'
+    imagen: 'https://via.placeholder.com/100',
+    mediosPago: ['EF']
   },
 ])
 let carrito = ref([])
@@ -62,7 +64,7 @@ watch(textoBusqueda, (nuevoValor, anteriorValor) => {
 
 
     <!-- Demostrar propiedad computed con textoBusqueda -->
-    <h2>Buscar Producto: </h2>
+    <!-- <h2>Buscar Producto: </h2>
     <input type="text" v-model="textoBusqueda" placeholder="Escribe el nombre del producto..." />
 
     <h2>Productos Filtrados: </h2>
@@ -70,7 +72,7 @@ watch(textoBusqueda, (nuevoValor, anteriorValor) => {
       <li v-for="p in productosFiltrados" :key="p.id">
         {{ p.nombre }} - S/ {{ p.precio.toFixed(2) }}
       </li>
-    </ul>
+    </ul> -->
 
 
 
