@@ -93,15 +93,14 @@ const nombre = ref('')
 
         <!-- SUBMIT con .prevent -->
         <h3>@submit.prevent ✅</h3>
-
-        <!-- ✅ Con .prevent: Vue intercepta el submit, no recarga -->
-        <!-- <form @submit.prevent="enviado = true">
+->
+        <form @submit.prevent="enviado = true">
             <input v-model="nombre" placeholder="Tu nombre..." />
             <button type="submit">Enviar (sin recargar)</button>
         </form>
 
         <p v-if="enviado" style="color: green;">
             ✅ ¡Enviado correctamente, {{ nombre }}!
-        </p> -->
+        </p>
     </div>
 </template>
