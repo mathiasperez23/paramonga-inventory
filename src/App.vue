@@ -14,9 +14,8 @@ const productos = ref([
     mediosPago: ['EF']
   },
 ])
-let carrito = ref([])
+const carrito = ref([])
 const textoBusqueda = ref('')
-const productosAgregados = ref(0)
 
 
 // Al no ser computed, se ejecuta cada vez que se renderiza el componente, incluso si no cambia el texto de búsqueda
@@ -42,6 +41,18 @@ function manejarAgregarAlCarrito(producto) {
   carrito.value.push(producto)
 }
 
+// function removerDelCarrito(id) {
+//   carrito.value = carrito.value.filter(p => p.id !== id)
+// }
+
+// function vaciarCarrito() {
+//   carrito.value = []
+// }
+
+watch(carrito, (nuevoValor) => {
+  localStorage.setItem('carrito-paramonga', JSON.stringify(nuevoValor))
+}, { deep: true })
+
 
 watch(textoBusqueda, (nuevoValor, anteriorValor) => {
   // console.log('WATCH: El texto de búsqueda ha cambiado a: ' + textoBusqueda.value)
@@ -49,13 +60,8 @@ watch(textoBusqueda, (nuevoValor, anteriorValor) => {
   console.log("WATCH: Texto de busqueda se cambio de '" + anteriorValor + "' a '" + nuevoValor + "'")
 })
 
-// watch(carrito.value, (nuevoValor, viejoValor) => {
-//   console.log('WATCH: El carrito ha cambiado')
-//   localStorage.setItem('carrito', JSON.stringify({
-//     anterior: viejoValor,
-//     nuevo: nuevoValor
-//   }))
-// }, { deep: true })
+
+
 </script>
 
 <template>
@@ -76,7 +82,7 @@ watch(textoBusqueda, (nuevoValor, anteriorValor) => {
 
 
 
-    <h2>Carrito de Compras: {{ totalPrecioCarrito }}</h2> 
+    <h2>Carrito de Compras: {{ totalPrecioCarrito }}</h2>
     <ul>
       <li v-for="(item, index) in carrito" :key="item.id">
         {{ index + ') ' }} {{ item.nombre }} - S/ {{ item.precio.toFixed(2) }}

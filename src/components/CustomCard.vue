@@ -4,12 +4,6 @@ import { ref } from 'vue'
 const props = defineProps({
     title: { type: String, default: 'Título por defecto' }
 })
-
-const mediosPago = ref([
-    { id: 1, nombre: 'Tarjeta de Crédito', abr: 'TC' },
-    { id: 2, nombre: 'Transferencia Bancaria', abr: 'TB' },
-    { id: 3, nombre: 'Efectivo', abr: 'EF' }
-])
 </script>
 
 <template>
@@ -24,20 +18,6 @@ const mediosPago = ref([
             </div>
         </div>
 
-        <hr style="margin-top: 20px; margin-bottom: 20px;" />
-        <hr style="margin-top: 20px; margin-bottom: 20px;" />
-        <hr style="margin-top: 20px; margin-bottom: 20px;" />
-
-        <div class="card__body">
-            <slot></slot>
-            <ul>
-                <li v-for="item in mediosPago" :key="item.id">
-                    <slot :nombre="item.nombre" :abr="item.abr" name="mediosPago">
-                        <!-- {{ item.nombre }}  -->
-                    </slot>
-                </li>
-            </ul>
-        </div>
     </div>
 </template>
 
