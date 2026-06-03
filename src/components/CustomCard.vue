@@ -1,7 +1,11 @@
 <script setup>
+// import { inject } from 'vue'
+
 defineProps({
     title: { type: String, default: '' }
 })
+
+// const empresaCard = inject('empresa', '')
 </script>
 
 <template>
@@ -16,6 +20,7 @@ defineProps({
         </div>
         <footer v-if="$slots.footer" class="card__footer">
             <slot name="footer" />
+            <!-- {{ empresaCard }} -->
         </footer>
     </div>
 </template>

@@ -1,7 +1,10 @@
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, provide, reactive } from 'vue'
 import ProductoItem from '@/components/ProductoItem.vue'
 import WatcherDemo from '@/components/WatcherDemo.vue'
+import BaseModal from '@/components/BaseModal.vue'
+
+provide('empresa', 'Agroindustrial Paramonga S.A.')
 
 const productos = ref([
   {
@@ -23,6 +26,13 @@ const productos = ref([
 ])
 const carrito = ref([])
 const textoBusqueda = ref('')
+const nuevoProducto = reactive({
+  nombre: '',
+  precio: 0,
+  stock: 0,
+})
+const modalVisible = ref(false)
+let nextId = 5
 
 
 const productosFiltrados = computed(() => productos.value.filter(p =>
@@ -35,6 +45,20 @@ watch(carrito, (nuevoValor) => {
   localStorage.setItem('carrito-paramonga', JSON.stringify(nuevoValor))
 }, { deep: true })
 
+
+
+// Functions
+function guardarNuevoProducto() {
+  productos.value.push({
+    id: nextId++,
+    ...nuevoProducto,
+    imagen: 'https://via.placeholder.com/100',
+  })
+  nuevoProducto.nombre = ''
+  nuevoProducto.precio = 0
+  nuevoProducto.stock = 0
+  modalVisible.value = false
+}
 </script>
 
 <template>
@@ -47,6 +71,9 @@ watch(carrito, (nuevoValor) => {
       <WatcherDemo />
       <div class="toolbar">
         <input v-model="textoBusqueda" placeholder="Buscar producto..." class="buscador" />
+        <button class="btn-agregar" @click="modalVisible = true">
+          + Agregar Producto
+        </button>
       </div>
 
       <div class="carrito-resumen">
@@ -62,6 +89,29 @@ watch(carrito, (nuevoValor) => {
         <ProductoItem v-for="p in productosFiltrados" :key="p.id" :producto="p"
           @agregar-al-carrito="carrito.push($event)" />
       </div>
+
+
+      <BaseModal v-if="modalVisible" @cerrar="modalVisible = false">
+        <template #cabecera>
+          <h2>Nuevo Producto</h2>
+        </template>
+
+        <form @submit.prevent="guardarNuevoProducto" style="display:flex; flex-direction:column; gap:10px">
+          <input v-model="nuevoProducto.nombre" placeholder="Nombre" required />
+          <input v-model.number="nuevoProducto.precio" type="number" placeholder="Precio (S/)" min="0" />
+          <input v-model.number="nuevoProducto.stock" type="number" placeholder="Stock" min="0" />
+        </form>
+
+        <template #pie>
+          <button @click="modalVisible = false">Cancelar</button>
+          <button
+            style="background:#16a34a; color:white; padding:8px 16px; border-radius:8px; border:none; font-weight:600; cursor:pointer"
+            @click="guardarNuevoProducto">
+            Guardar
+          </button>
+        </template>
+      </BaseModal>
+
 
     </main>
   </div>
@@ -131,5 +181,27 @@ watch(carrito, (nuevoValor) => {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 16px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.btn-agregar {
+  padding: 10px 18px;
+  background: #1e293b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-agregar:hover {
+  background: #334155;
 }
 </style>
