@@ -1,10 +1,19 @@
 <script setup>
+import { useAuthStore } from '@/stores/auth'
 import { ref, computed, watch, provide, reactive } from 'vue'
 import ProductoItem from '@/components/ProductoItem.vue'
 import WatcherDemo from '@/components/WatcherDemo.vue'
 import BaseModal from '@/components/BaseModal.vue'
 
 provide('empresa', 'Agroindustrial Paramonga S.A.')
+
+// USO DEL AUTH STORE
+const authStore = useAuthStore()
+// authStore.estaAutenticado
+// authStore.esAdmin
+// authStore.iniciarSesion('Mathias', 'admin')
+// authStore.cerrarSesion()
+
 
 const productos = ref([
   {
