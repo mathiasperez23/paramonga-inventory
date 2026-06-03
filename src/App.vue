@@ -1,127 +1,45 @@
 <script setup>
+import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
-import { ref, computed, watch, provide, reactive } from 'vue'
-import ProductoItem from '@/components/ProductoItem.vue'
-import WatcherDemo from '@/components/WatcherDemo.vue'
-import BaseModal from '@/components/BaseModal.vue'
+import { provide } from 'vue'
 
 provide('empresa', 'Agroindustrial Paramonga S.A.')
 
-// USO DEL AUTH STORE
+// USO DEL AUTH STORE y ROUTER
 const authStore = useAuthStore()
-// authStore.estaAutenticado
-// authStore.esAdmin
-// authStore.iniciarSesion('Mathias', 'admin')
-// authStore.cerrarSesion()
+const router = useRouter()
 
-
-const productos = ref([
-  {
-    id: 1, nombre: 'Aceite de Palma 1L', precio: 12.5, stock: 20,
-    imagen: 'https://via.placeholder.com/100'
-  },
-  {
-    id: 2, nombre: 'Azúcar Rubia 1kg', precio: 4.8, stock: 0,
-    imagen: 'https://via.placeholder.com/100',
-  },
-  {
-    id: 3, nombre: 'Harina de Trigo 1kg', precio: 3.2, stock: 15,
-    imagen: 'https://via.placeholder.com/100',
-  },
-  {
-    id: 4, nombre: 'Arroz Integral 1kg', precio: 5.0, stock: 10,
-    imagen: 'https://via.placeholder.com/100',
-  }
-])
-const carrito = ref([])
-const textoBusqueda = ref('')
-const nuevoProducto = reactive({
-  nombre: '',
-  precio: 0,
-  stock: 0,
-})
-const modalVisible = ref(false)
-let nextId = 5
-
-
-const productosFiltrados = computed(() => productos.value.filter(p =>
-  p.nombre.toLowerCase().includes(textoBusqueda.value.toLowerCase())
-))
-
-const totalCarrito = computed(() => carrito.value.reduce((total, item) => total + item.precio, 0))
-
-watch(carrito, (nuevoValor) => {
-  localStorage.setItem('carrito-paramonga', JSON.stringify(nuevoValor))
-}, { deep: true })
-
-
-
-// Functions
-function guardarNuevoProducto() {
-  productos.value.push({
-    id: nextId++,
-    ...nuevoProducto,
-    imagen: 'https://via.placeholder.com/100',
-  })
-  nuevoProducto.nombre = ''
-  nuevoProducto.precio = 0
-  nuevoProducto.stock = 0
-  modalVisible.value = false
+function salir() {
+  authStore.cerrarSesion()
+  router.push('/login')
 }
 </script>
 
 <template>
   <div class="app">
-    <header class="app-header">
-      <h1>PARAMONGA <span>Inventory</span></h1>
-    </header>
 
-    <main class="app-main">
-      <WatcherDemo />
-      <div class="toolbar">
-        <input v-model="textoBusqueda" placeholder="Buscar producto..." class="buscador" />
-        <button class="btn-agregar" @click="modalVisible = true">
-          + Agregar Producto
-        </button>
+    <nav class="app-nav">
+      <span class="nav-logo">PARAMONGA <em>Inventory</em></span>
+      <div class="nav-links">
+        <router-link to="/">Inicio</router-link>
+        <router-link to="/inventario">Inventario</router-link>
       </div>
 
-      <div class="carrito-resumen">
-        <template v-if="carrito.length > 0">
-          <p>Total en carrito: S/ {{ totalCarrito.toFixed(2) }}</p>
-        </template>
-        <template v-else>
-          <p>El carrito está vacío</p>
-        </template>
-      </div>
-
-      <div class="productos-grid">
-        <ProductoItem v-for="p in productosFiltrados" :key="p.id" :producto="p"
-          @agregar-al-carrito="carrito.push($event)" />
-      </div>
-
-
-      <BaseModal v-if="modalVisible" @cerrar="modalVisible = false">
-        <template #cabecera>
-          <h2>Nuevo Producto</h2>
-        </template>
-
-        <form @submit.prevent="guardarNuevoProducto" style="display:flex; flex-direction:column; gap:10px">
-          <input v-model="nuevoProducto.nombre" placeholder="Nombre" required />
-          <input v-model.number="nuevoProducto.precio" type="number" placeholder="Precio (S/)" min="0" />
-          <input v-model.number="nuevoProducto.stock" type="number" placeholder="Stock" min="0" />
-        </form>
-
-        <template #pie>
-          <button @click="modalVisible = false">Cancelar</button>
-          <button
-            style="background:#16a34a; color:white; padding:8px 16px; border-radius:8px; border:none; font-weight:600; cursor:pointer"
-            @click="guardarNuevoProducto">
-            Guardar
+      <div class="nav-user">
+        <template v-if="authStore.estaAutenticado">
+          <span> {{ authStore.usuario.nombre }}</span>
+          <button class="btn-salir" @click="salir">
+            Salir
           </button>
         </template>
-      </BaseModal>
+        <router-link v-else to="/login" class="btn-ingresar">
+          Ingresar
+        </router-link>
+      </div>
+    </nav>
 
-
+    <main class="app-main">
+      <router-view />
     </main>
   </div>
 </template>
@@ -212,5 +130,78 @@ function guardarNuevoProducto() {
 
 .btn-agregar:hover {
   background: #334155;
+}
+
+
+.app-nav {
+  background: #1e293b;
+  display: flex;
+  align-items: center;
+  padding: 12px 32px;
+  gap: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.nav-logo {
+  font-size: 18px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: 0.04em;
+}
+
+.nav-logo em {
+  color: #3ecf8e;
+  font-style: normal;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.15s;
+}
+
+.nav-links a:hover,
+.nav-links a.router-link-active {
+  color: white;
+}
+
+.nav-user {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.btn-salir {
+  padding: 6px 14px;
+  background: transparent;
+  border: 1px solid #475569;
+  color: #94a3b8;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-salir:hover {
+  border-color: #94a3b8;
+  color: white;
+}
+
+.btn-ingresar {
+  padding: 6px 14px;
+  background: #3ecf8e;
+  color: #1e293b;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
 }
 </style>
