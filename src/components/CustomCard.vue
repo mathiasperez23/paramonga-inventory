@@ -1,58 +1,65 @@
 <script setup>
-import { ref } from 'vue'
-
-const props = defineProps({
-    title: { type: String, default: 'Título por defecto' }
+defineProps({
+    title: { type: String, default: '' }
 })
 </script>
 
 <template>
     <div class="card">
-        <div class="card__header">
-            <h1>{{ props.title }}</h1>
-
-            <div class="card__header-right">
-                <slot name="buttons">
-                    <button>Boton por defecto</button>
-                </slot>
-            </div>
+        <header v-if="$slots.header || title" class="card__header">
+            <slot name="header">
+                <h3>{{ title }}</h3>
+            </slot>
+        </header>
+        <div class="card__body">
+            <slot />
         </div>
-
+        <footer v-if="$slots.footer" class="card__footer">
+            <slot name="footer" />
+        </footer>
     </div>
 </template>
 
 <style scoped>
 .card {
-    border: 3px solid blue;
-    border-radius: 5px;
-    padding: 16px;
-    margin-bottom: 16px;
-    width: 900px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.2s;
+}
+
+.card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 .card__header {
-    width: 100%;
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    background: #f8fafc;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.card__header h1 {
-    font-size: 24px;
-    color: blue !important;
-    font-weight: 700;
-}
-
-.card__header-right {
-    display: flex;
-    gap: 100px;
+.card__header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
 }
 
 .card__body {
-    margin-top: 20px;
+    padding: 16px;
+}
+
+.card__footer {
+    padding: 12px 16px;
+    border-top: 1px solid #f1f5f9;
+    background: #f8fafc;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
+    gap: 8px;
+    justify-content: flex-end;
 }
 </style>

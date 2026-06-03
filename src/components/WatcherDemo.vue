@@ -5,13 +5,25 @@ import { ref, reactive, computed, watch } from 'vue'
 const texto = ref('')
 const logsBasico = ref([])
 
+watch(texto, (nuevo, viejo) => {
+    logsBasico.value.push(`Texto cambió de "${viejo}" a "${nuevo}"`)
+})
+
 // Watch con deep
 const filtros = reactive({ categoria: 'todos', soloConStock: false })
 const logsDeep = ref([])
 
+watch(filtros, (nuevo) => {
+    logsDeep.value.push(`categoria: "${nuevo.categoria}" | stock: ${nuevo.soloConStock}`)
+}, { deep: true })
+
 // Watch con inmediate
 const categoriaActiva = ref('todos')
 const logsImmediate = ref([])
+
+watch(categoriaActiva, (nuevo) => {
+    logsImmediate.value.push(nuevo)
+}, { immediate: true })
 
 </script>
 
@@ -31,7 +43,7 @@ const logsImmediate = ref([])
                 <p class="desc">Solo dispara cuando el valor cambia. No al montar.</p>
                 <input v-model="texto" placeholder="Escribe algo..." />
                 <div class="log-box">
-                    <div v-for="(log, i) in logsBasico" :key="i">
+                    <div v-for="(log, i) in logsBasico" :key="i" class="log">
                         {{ log }}
                     </div>
                     <em v-if="logsBasico.length === 0">Escribe para ver logs.</em>
@@ -70,7 +82,8 @@ const logsImmediate = ref([])
                 <p class="immediate-nota">↑ El primer log apareció sin que hagas nada</p>
                 <div class="log-box">
                     <div v-for="(log, i) in logsImmediate" :key="i" class="log">
-                        {{ i === 0 ? 'Al montar:' : `Cambio #${i}:` }} {{ log }}
+                        <!-- {{ i === 0 ? 'Al montar:' : `Cambio #${i}:` }}  -->
+                        {{ log }}
                     </div>
                 </div>
             </div>
@@ -84,7 +97,7 @@ const logsImmediate = ref([])
 </template>
 
 
-<style scoped>
+<style>
 .watcher-demo {
     background: white;
     border: 1px solid #e2e8f0;
@@ -172,7 +185,7 @@ const logsImmediate = ref([])
 .log {
     font-size: 11px;
     font-family: monospace;
-    color: #86efac;
+    color: #86efac !important;
     margin: 2px 0;
 }
 
