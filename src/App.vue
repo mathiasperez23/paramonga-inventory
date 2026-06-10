@@ -2,6 +2,7 @@
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { provide } from 'vue'
+import { ArrowRightStartOnRectangleIcon } from '@heroicons/vue/24/outline'
 
 provide('empresa', 'Agroindustrial Paramonga S.A.')
 
@@ -28,7 +29,9 @@ function salir() {
       <div class="nav-user">
         <template v-if="authStore.estaAutenticado">
           <span> {{ authStore.usuario.nombre }}</span>
-          <button class="btn-salir" @click="salir">
+          <button @click="salir"
+            class="flex items-center gap-1.5 px-3 py-1.5 border border-slate-600 rounded-lg text-slate-400 hover:border-slate-400 hover:text-white transition-colors text-sm">
+            <ArrowRightStartOnRectangleIcon class="w-4 h-4" />
             Salir
           </button>
         </template>
