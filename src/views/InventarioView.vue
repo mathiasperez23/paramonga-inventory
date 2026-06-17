@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch, reactive, provide, onMounted } from 'vue'
+import { ref, computed, provide, onMounted } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { useProductosStore } from '@/stores/productos'
 import ProductoItem from '@/components/ProductoItem.vue'
