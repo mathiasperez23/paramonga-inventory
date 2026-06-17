@@ -42,6 +42,12 @@ async function confirmarEliminar(id) {
     }
 }
 
+async function confirmarAnular(id) {
+    if (confirm('¿Anular este producto? Quedará marcado como inactivo, pero no se borra.')) {
+        await productosStore.anular(id)
+    }
+}
+
 async function guardarProducto(datos) {
     if (productoEditar.value) {
         await productosStore.actualizar(productoEditar.value.id, datos)
@@ -87,7 +93,8 @@ async function guardarProducto(datos) {
         <!-- Grid de productos -->
         <div v-else class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             <ProductoItem v-for="p in productosFiltrados" :key="p.id" :producto="p" @editar="abrirEditar"
-                @eliminar="confirmarEliminar" @agregar-al-carrito="(prod) => console.log('Al carrito:', prod.nombre)" />
+                @eliminar="confirmarEliminar" @agregar-al-carrito="(prod) => console.log('Al carrito:', prod.nombre)"
+                @anular="confirmarAnular" />
         </div>
 
 

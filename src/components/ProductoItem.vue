@@ -1,6 +1,6 @@
 <script setup>
 import CustomCard from '@/components/CustomCard.vue'
-import { PencilIcon, TrashIcon } from '@heroicons/vue/24/outline'
+import { PencilIcon, TrashIcon, ArchiveBoxXMarkIcon } from '@heroicons/vue/24/outline'
 
 const props = defineProps({
     producto: { type: Object, required: true }
@@ -9,7 +9,8 @@ const props = defineProps({
 const emit = defineEmits({
     'agregar-al-carrito': (producto) => Boolean(producto.id),
     'editar': (producto) => Boolean(producto.id),
-    'eliminar': (id) => typeof id === 'number'
+    'eliminar': (id) => typeof id === 'number',
+    'anular': (id) => typeof id === 'number'
 })
 </script>
 
@@ -45,6 +46,12 @@ const emit = defineEmits({
                 class="p-2 rounded-lg border border-red-200 text-red-500 hover:bg-red-50 transition-colors"
                 title="Eliminar">
                 <TrashIcon class="w-4 h-4" />
+            </button>
+
+            <button @click="emit('anular', props.producto.id)"
+                class="p-2 rounded-lg border border-amber-200 text-amber-500 hover:bg-amber-50 transition-colors"
+                title="Anular">
+                <ArchiveBoxXMarkIcon class="w-4 h-4" />
             </button>
         </template>
     </CustomCard>
