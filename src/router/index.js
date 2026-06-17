@@ -4,6 +4,7 @@ import { useAuthStore } from '@/stores/auth'
 import InicioView from '@/views/InicioView.vue'
 import LoginView from '@/views/LoginView.vue'
 import InventarioView from '@/views/InventarioView.vue'
+import KardexView from '@/views/KardexView.vue'
 
 const routes = [
   { path: '/', component: InicioView },
@@ -12,6 +13,11 @@ const routes = [
     path: '/inventario',
     component: InventarioView,
     meta: { requiereAuth: true }, // marca la ruta como protegida
+  },
+  {
+    path: '/reportes',
+    component: KardexView,
+    meta: { requiereAuth: true },
   },
 ]
 

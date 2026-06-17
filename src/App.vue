@@ -20,7 +20,7 @@ function salir() {
 <template>
   <div class="min-h-screen bg-gray-50">
 
-    <nav class="bg-slate-800 px-8 py-3 flex items-center gap-6 shadow-lg">
+    <nav class="bg-slate-800 px-8 py-3 flex items-center gap-6 shadow-lg print:hidden">
       <span class="text-lg font-extrabold text-white tracking-wide">PARAMONGA <em
           class="text-emerald-400 not-italic">Inventory</em></span>
       <NavMenu />
